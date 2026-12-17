@@ -1,0 +1,26 @@
+name: ${CATRACA_PROJETO:-catraca}
+
+services:
+  app:
+    build: { context: ., target: app }
+    init: true
+    restart: unless-stopped
+    mem_limit: 256m
+    ports:
+      - "127.0.0.1:${CATRACA_PORTA:-22800}:3000"
+    environment:
+      PARTNER_API_KEY: ${PARTNER_API_KEY:-parceiro-demo-catraca}
+      GATEWAY_RAPIDO_MS: ${GATEWAY_RAPIDO_MS:-}
+      GATEWAY_LENTO_MS: ${GATEWAY_LENTO_MS:-}
+    volumes:
+      - dados:/data
+
+  gates:
+    profiles: [gates]
+    build: { context: ., target: gates }
+    init: true
+    network_mode: none
+    mem_limit: 768m
+
+volumes:
+  dados:

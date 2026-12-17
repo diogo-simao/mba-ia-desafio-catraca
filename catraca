@@ -1,0 +1,21 @@
+#!/bin/sh
+# Comandos do projeto. Veja AGENTS.md.
+set -eu
+cd "$(dirname "$0")"
+export CATRACA_PROJETO="${CATRACA_PROJETO:-catraca}"
+export CATRACA_PORTA="${CATRACA_PORTA:-22800}"
+
+case "${1:-}" in
+  subir)
+    docker compose up -d --build --wait app
+    echo "Produto e API no ar em http://localhost:$CATRACA_PORTA"
+    ;;
+  derrubar) docker compose --profile gates down --remove-orphans ;;
+  limpar)   docker compose --profile gates down --remove-orphans --volumes ;;
+  gates)
+    docker compose --profile gates build gates
+    docker compose --profile gates run --rm gates
+    ;;
+  seed)     docker compose exec -T app node src/seed.js ;;
+  *) echo "Use: ./catraca subir | derrubar | gates | seed | limpar"; exit 2 ;;
+esac
