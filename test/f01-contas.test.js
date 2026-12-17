@@ -40,6 +40,7 @@ test('F01-C6: cadastro inválido não cria conta', async (t) => {
     { ...ana, email: 'b@example.com', name: '  ' },
     { ...ana, email: 'semarroba' },
     { ...ana, email: 'b@example.com', password: '1234567' },
+    { ...ana, email: 'b@example.com', password: '😀234567' },
     { ...ana, email: 'ANA@Example.com' },
     {},
   ];
@@ -78,4 +79,7 @@ test('endereço inexistente ou mal formado responde 404', async (t) => {
   const { client } = await startApp(t);
   assert.equal((await client().get('/nada')).status, 404);
   assert.equal((await client().get('/%E0%A4%A')).status, 404);
+  assert.equal((await client().get('//')).status, 404);
+  assert.equal((await client().get('//organizador')).status, 404);
+  assert.equal((await client().get('/?origem=teste')).status, 200);
 });

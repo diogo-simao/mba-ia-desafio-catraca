@@ -94,7 +94,7 @@ function signupError({ name, email, password }) {
   if (!name?.trim()) return 'Informe o seu nome.';
   if (name.length > 120) return 'O nome pode ter até 120 caracteres.';
   if (!isEmail(normalizeEmail(email))) return 'Informe um e-mail válido.';
-  if ((password ?? '').length < MIN_PASSWORD) return `A senha precisa de pelo menos ${MIN_PASSWORD} caracteres.`;
+  if ([...(password ?? '')].length < MIN_PASSWORD) return `A senha precisa de pelo menos ${MIN_PASSWORD} caracteres.`;
   return null;
 }
 
