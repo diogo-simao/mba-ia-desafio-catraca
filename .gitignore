@@ -1,0 +1,6 @@
+.env
+.worktrees/
+*.db
+*.db-shm
+*.db-wal
+*.local.md

@@ -1,0 +1,13 @@
+{
+  "projeto": "Catraca",
+  "atualizadoEm": "2026-12-16",
+  "statusPossiveis": ["especificada", "em-implementacao", "em-avaliacao", "reprovada", "concluida"],
+  "features": [
+    { "id": "F01", "nome": "Contas, acesso e ambiente", "wave": 1, "status": "especificada", "relatorio": null, "pr": null },
+    { "id": "F02", "nome": "Eventos, vagas e vitrine", "wave": 2, "status": "especificada", "relatorio": null, "pr": null },
+    { "id": "F03", "nome": "Compra e pagamento", "wave": 3, "status": "especificada", "relatorio": null, "pr": null },
+    { "id": "F04", "nome": "API de parceiros", "wave": 4, "status": "especificada", "relatorio": null, "pr": null },
+    { "id": "F05", "nome": "Cancelamento de evento", "wave": 4, "status": "especificada", "relatorio": null, "pr": null },
+    { "id": "F06", "nome": "Portaria e painel", "wave": 5, "status": "especificada", "relatorio": null, "pr": null }
+  ]
+}
