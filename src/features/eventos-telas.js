@@ -37,7 +37,10 @@ const toForm = (event) => ({
 function showcase(ctx) {
   const events = listSellableEvents(ctx.db);
   return page(ctx, 'Eventos', events.length
-    ? events.map((event) => html`<article class="card"><h2><a href="/eventos/${event.id}">${event.name}</a></h2>${summary(event)}</article>`)
+    ? events.map((event) => html`<article class="card">
+      <h2><a href="/eventos/${event.id}">${event.name}</a></h2>${summary(event)}
+      ${event.available < 1 ? html`<p><strong>Ingressos esgotados</strong></p>` : html`<p><a href="/eventos/${event.id}">Comprar</a></p>`}
+    </article>`)
     : html`<p>Nenhum evento à venda.</p>`);
 }
 
@@ -121,9 +124,15 @@ function edit(ctx) {
 
 function publish(ctx) {
   requireRole(ctx, 'organizer');
-  publishEvent(ctx.db, ctx.params.id, ctx.user.id);
+  const { id } = ctx.params;
+  try {
+    publishEvent(ctx.db, id, ctx.user.id);
+  } catch (error) {
+    if (!(error instanceof InvalidEvent)) throw error;
+    return managePage(ctx, ownedEvent(ctx.db, id, ctx.user.id), { status: 422, error: error.message });
+  }
   setFlash(ctx, 'Evento publicado.');
-  return redirect(manageUrl(ctx.params.id));
+  return redirect(manageUrl(id));
 }
 
 export default {

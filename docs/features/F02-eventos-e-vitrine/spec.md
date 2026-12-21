@@ -16,6 +16,7 @@ Evento, vagas, vitrine e página de gestão. A tabela de ingressos nasce aqui, v
 | D6 | `ownedEvent` busca por evento **e** dono; sem resultado, a página é a mesma 404 de evento inexistente | R13, sem revelar que o evento existe |
 | D7 | Página de gestão com seções registradas por feature (`manageSections`) | features paralelas acrescentam blocos sem editar o mesmo trecho |
 | D8 | O estado `cancelled` já faz parte do modelo e já bloqueia edição e publicação; a ação de cancelar é de F05 | quem consulta o evento não precisa mudar quando F05 chegar |
+| D9 | Publicar exige início no futuro; evento já publicado continua à venda depois da data | rascunho vencido não deve entrar na vitrine; apontado na primeira avaliação da F02. Rejeição responde 422 |
 
 ## Contrato interno que esta feature provê
 

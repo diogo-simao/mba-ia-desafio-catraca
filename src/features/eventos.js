@@ -76,7 +76,11 @@ export function updateEvent(db, id, organizerId, form) {
 
 export function publishEvent(db, id, organizerId) {
   db.tx(() => {
-    assertNotCancelled(ownedEvent(db, id, organizerId));
+    const event = ownedEvent(db, id, organizerId);
+    assertNotCancelled(event);
+    if (event.status === 'draft' && Date.parse(event.starts_at) <= Date.now()) {
+      throw new InvalidEvent('A data de início já passou. Edite a data antes de publicar.');
+    }
     db.run("UPDATE events SET status = 'published' WHERE id = ?", id);
   });
 }

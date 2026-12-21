@@ -15,7 +15,7 @@ test('datas e dinheiro', () => {
   assert.equal(toApiDate(parseInputDate('2026-12-31T22:30')), '2026-12-31T22:30:00-03:00');
   assert.equal(formatMoney(123456789), 'R$ 1.234.567,89');
   assert.equal(formatMoney(5), 'R$ 0,05');
-  const cases = { 100: 10000, '100,00': 10000, '100.5': 10050, '1.000,00': 100000, '1.000': 100000, 'R$ 20,00': 2000, '1,234': null, '10,': null };
+  const cases = { 100: 10000, '100,00': 10000, '100.5': 10050, '1.000,00': 100000, '1.000': 100000, 'R$ 20,00': 2000, '1,234': null, '10,': null, '0.500': null, '0.001': null, '0.50': 50 };
   for (const [text, cents] of Object.entries(cases)) assert.equal(parseMoney(text), cents, text);
 });
 
@@ -96,4 +96,14 @@ test('F02-C6 e X-F02-F01: evento só aparece para o dono', async (t) => {
   }
   const { name, status } = db.get('SELECT name, status FROM events WHERE id = ?', id);
   assert.deepEqual([name, status], ['Segredo de A', 'draft']);
+});
+
+test('rascunho com data vencida não é publicado', async (t) => {
+  const { db, client } = await startApp(t);
+  const org = await client().login(ORG_A);
+  const id = await createEvent(org, { name: 'Vencido' }, { publish: false });
+  db.run("UPDATE events SET starts_at = '2020-01-01T12:00:00.000Z' WHERE id = ?", id);
+  assert.equal((await org.post(`/organizador/eventos/${id}/publicar`)).status, 422);
+  assert.equal(db.get('SELECT status FROM events WHERE id = ?', id).status, 'draft');
+  assert.doesNotMatch((await client().get('/')).text, /Vencido/);
 });

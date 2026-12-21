@@ -1,12 +1,14 @@
 import { migrate, openDb } from './core/db.js';
 import { createHttpApp } from './core/http.js';
 import contas, { loadSession } from './features/contas.js';
+import compras from './features/compras-telas.js';
 import eventos from './features/eventos-telas.js';
 
 // A ordem importa: as migrações de uma feature podem usar tabelas das anteriores.
 export const features = [
   contas,
   eventos,
+  compras,
 ];
 
 export function createApp({ dbPath, config = {} }) {
@@ -21,6 +23,7 @@ export function createApp({ dbPath, config = {} }) {
   return {
     db,
     server: http.server,
+    stopTasks: app.stopTasks,
     async close() {
       for (const stop of app.stopTasks) stop();
       http.server.closeAllConnections();

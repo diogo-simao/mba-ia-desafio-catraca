@@ -30,7 +30,7 @@ export const toInputMoney = (cents) => `${Math.trunc(cents / 100)},${String(cent
 // Aceita 100, 100,00, 100.00 e 1.000,00. Devolve centavos ou null.
 export function parseMoney(text) {
   const value = (text ?? '').trim().replace(/^R\$\s*/, '');
-  if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(value)) return toCents(value.replaceAll('.', '').replace(',', '.'));
+  if (/^[1-9]\d{0,2}(\.\d{3})+(,\d{1,2})?$/.test(value)) return toCents(value.replaceAll('.', '').replace(',', '.'));
   if (/^\d+([.,]\d{1,2})?$/.test(value)) return toCents(value.replace(',', '.'));
   return null;
 }
