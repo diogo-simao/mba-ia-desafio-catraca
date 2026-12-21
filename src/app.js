@@ -1,5 +1,6 @@
 import { migrate, openDb } from './core/db.js';
 import { createHttpApp } from './core/http.js';
+import cancelamento from './features/cancelamento.js';
 import contas, { loadSession } from './features/contas.js';
 import compras from './features/compras-telas.js';
 import eventos from './features/eventos-telas.js';
@@ -9,6 +10,7 @@ export const features = [
   contas,
   eventos,
   compras,
+  cancelamento,
 ];
 
 export function createApp({ dbPath, config = {} }) {
