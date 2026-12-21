@@ -121,9 +121,15 @@ function edit(ctx) {
 
 function publish(ctx) {
   requireRole(ctx, 'organizer');
-  publishEvent(ctx.db, ctx.params.id, ctx.user.id);
+  const { id } = ctx.params;
+  try {
+    publishEvent(ctx.db, id, ctx.user.id);
+  } catch (error) {
+    if (!(error instanceof InvalidEvent)) throw error;
+    return managePage(ctx, ownedEvent(ctx.db, id, ctx.user.id), { status: 422, error: error.message });
+  }
   setFlash(ctx, 'Evento publicado.');
-  return redirect(manageUrl(ctx.params.id));
+  return redirect(manageUrl(id));
 }
 
 export default {
