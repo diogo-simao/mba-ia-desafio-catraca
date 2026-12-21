@@ -3,12 +3,14 @@ import { createHttpApp } from './core/http.js';
 import contas, { loadSession } from './features/contas.js';
 import compras from './features/compras-telas.js';
 import eventos from './features/eventos-telas.js';
+import parceiros from './features/parceiros.js';
 
 // A ordem importa: as migrações de uma feature podem usar tabelas das anteriores.
 export const features = [
   contas,
   eventos,
   compras,
+  parceiros,
 ];
 
 export function createApp({ dbPath, config = {} }) {
