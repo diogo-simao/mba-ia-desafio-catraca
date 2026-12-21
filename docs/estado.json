@@ -5,7 +5,7 @@
   "features": [
     { "id": "F01", "nome": "Contas, acesso e ambiente", "wave": 1, "status": "concluida", "relatorio": "docs/features/F01-contas-e-ambiente/relatorios/2026-12-17-1250-aprovado.md", "pr": "https://github.com/diogo-simao/mba-ia-desafio-catraca/pull/1" },
     { "id": "F02", "nome": "Eventos, vagas e vitrine", "wave": 2, "status": "concluida", "relatorio": "docs/features/F02-eventos-e-vitrine/relatorios/2026-12-17-1754-aprovado.md", "pr": "https://github.com/diogo-simao/mba-ia-desafio-catraca/pull/2" },
-    { "id": "F03", "nome": "Compra e pagamento", "wave": 3, "status": "em-avaliacao", "relatorio": null, "pr": null },
+    { "id": "F03", "nome": "Compra e pagamento", "wave": 3, "status": "concluida", "relatorio": "docs/features/F03-compra-e-pagamento/relatorios/2026-12-21-1104-aprovado.md", "pr": null },
     { "id": "F04", "nome": "API de parceiros", "wave": 4, "status": "especificada", "relatorio": null, "pr": null },
     { "id": "F05", "nome": "Cancelamento de evento", "wave": 4, "status": "especificada", "relatorio": null, "pr": null },
     { "id": "F06", "nome": "Portaria e painel", "wave": 5, "status": "especificada", "relatorio": null, "pr": null }
