@@ -8,6 +8,6 @@
     { "id": "F03", "nome": "Compra e pagamento", "wave": 3, "status": "concluida", "relatorio": "docs/features/F03-compra-e-pagamento/relatorios/2026-12-21-1104-aprovado.md", "pr": "https://github.com/diogo-simao/mba-ia-desafio-catraca/pull/3" },
     { "id": "F04", "nome": "API de parceiros", "wave": 4, "status": "concluida", "relatorio": "docs/features/F04-api-de-parceiros/relatorios/2026-12-21-1123-aprovado.md", "pr": "https://github.com/diogo-simao/mba-ia-desafio-catraca/pull/4" },
     { "id": "F05", "nome": "Cancelamento de evento", "wave": 4, "status": "concluida", "relatorio": "docs/features/F05-cancelamento/relatorios/2026-12-21-1124-aprovado.md", "pr": "https://github.com/diogo-simao/mba-ia-desafio-catraca/pull/5" },
-    { "id": "F06", "nome": "Portaria e painel", "wave": 5, "status": "especificada", "relatorio": null, "pr": null }
+    { "id": "F06", "nome": "Portaria e painel", "wave": 5, "status": "concluida", "relatorio": "docs/features/F06-portaria-e-painel/relatorios/2026-12-21-1141-aprovado.md", "pr": null }
   ]
 }
