@@ -16,6 +16,7 @@ Base sobre a qual as outras features encaixam: processo, banco, HTTP, sessão, p
 | D6 | O papel sai sempre do banco, nunca do formulário | R13 |
 | D7 | Seed com e-mails fixos e `INSERT ... ON CONFLICT DO NOTHING`, rodada a cada subida | pode repetir sem duplicar nem apagar |
 | D8 | Porta publicada só em `127.0.0.1`, padrão 22800 | máquina local |
+| D9 | O tamanho da senha conta caracteres Unicode, não unidades UTF-16 | um emoji valia por dois; apontado na primeira avaliação da F01 |
 
 ## Contrato interno que esta feature provê
 

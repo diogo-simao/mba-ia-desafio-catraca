@@ -62,7 +62,8 @@ export function createHttpApp({ loadContext }) {
   }
 
   async function respond(req, ctx) {
-    const { pathname } = new URL(req.url, 'http://localhost');
+    // `new URL` leria `//nada` como endereço de outro servidor.
+    const [pathname] = req.url.split('?');
     ctx.path = pathname;
     ctx.rawBody = await readBody(req);
     loadContext(ctx);

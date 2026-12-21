@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -44,4 +45,26 @@ class Client {
     if (response.status !== 303) throw new Error(`Não entrou: ${response.status}`);
     return this;
   }
+}
+
+export function eventForm(changes = {}) {
+  const nextMonth = new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString().slice(0, 10);
+  return { name: 'Show', venue: 'Bar do Zé', startsAt: `${nextMonth}T21:00`, capacity: '5', price: '100,00', ...changes };
+}
+
+export async function createEvent(organizer, changes, { publish = true } = {}) {
+  const { status, location } = await organizer.post('/organizador/eventos', eventForm(changes));
+  if (status !== 303) throw new Error(`Evento não criado: ${status}`);
+  if (publish) await organizer.post(`${location}/publicar`);
+  return location.split('/').at(-1);
+}
+
+// Só para montar cenário direto no banco; compra de verdade passa por `purchase`.
+export function insertTicket(db, eventId, status, changes = {}) {
+  const ticket = { id: `tkt_${randomUUID()}`, code: randomUUID().slice(0, 8).toUpperCase(), price_cents: 10000, ...changes };
+  db.run(
+    "INSERT INTO tickets (id, code, event_id, buyer_email, channel, status, price_cents) VALUES (?, ?, ?, 'x@example.com', 'web', ?, ?)",
+    ticket.id, ticket.code, eventId, status, ticket.price_cents,
+  );
+  return ticket;
 }
