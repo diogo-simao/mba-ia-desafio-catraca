@@ -5,6 +5,7 @@ import contas, { loadSession } from './features/contas.js';
 import compras from './features/compras-telas.js';
 import eventos from './features/eventos-telas.js';
 import parceiros from './features/parceiros.js';
+import portaria from './features/portaria.js';
 
 // A ordem importa: as migrações de uma feature podem usar tabelas das anteriores.
 export const features = [
@@ -13,6 +14,7 @@ export const features = [
   compras,
   parceiros,
   cancelamento,
+  portaria,
 ];
 
 export function createApp({ dbPath, config = {} }) {
